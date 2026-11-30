@@ -52,6 +52,11 @@
     gap: 20px;
     padding: 16px 32px 32px;
   }
+  .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
   .panel {
     background: var(--glass);
     border: 1px solid var(--glass-border);
@@ -188,11 +193,19 @@
     <div id="results"><p class="hint">ワードを入力すると、対応するリンクが表示されます。</p></div>
   </main>
 
-  <!-- 右：タスク管理 / メモ -->
-  <aside class="panel">
+  <!-- 右側 -->
+  <div class="right-column">
+
+  　<aside class="panel">
     <div class="wip"><strong>タスク管理</strong>開発中</div>
-    <div class="wip"><strong>メモ</strong>開発中</div>
-  </aside>
+    <div class="wip"><strong>メモ</strong>開発中</div></aside>
+  　
+    <aside class="panel">
+    <h2>AIに質問</h2>
+    <div class="wip">質問内容を入力してください</div>
+  　</aside>
+
+　</div>
 
 </div>
 
@@ -235,7 +248,7 @@
 
     const hits = LINKS.filter(l =>
       l.name.toLowerCase().includes(q) ||
-      1.category.tolowerCase().include(q) ||
+      l.category.toLowerCase().includes(q) ||
       l.keywords.some(k => k.toLowerCase().includes(q))
     );
 
