@@ -164,6 +164,10 @@
     text-align: center;
     font-size: 13px;
   }
+  .ai-response {
+    text-align: left;
+    white-space: pre-wrap;
+  }
   .wip strong { display: block; color: var(--ink-soft); margin-bottom: 4px; font-size: 15px; }
 </style>
 </head>
@@ -202,21 +206,24 @@
 
   <!-- 右側 -->
   <div class="right-column">
-  　<aside class="panel">
+    <aside class="panel">
     <div class="wip"><strong>タスク管理</strong>開発中</div>
-    <div class="wip"><strong>メモ</strong>開発中</div></aside>
+    <div class="wip"><strong>メモ</strong>開発中</div>
   　</aside>
     
     <aside class="panel">
     <h2>AIに質問</h2>
     <input
     id="aiQuestion"
+    class="ai-question"
     type="text"
     placeholder="質問を入力"
     autocomplete="off">
+    
+    
     <button id="askAiBtn" class="btn">質問する</button>
       
-    <div id="aiResponse" class="wip" style="display:none;">回答表示エリア</div>
+    <div id="aiResponse" class="wip ai-response" style="display:none;"></div>
     </aside>
   </div>
 
