@@ -183,7 +183,7 @@
 
   .ai-question:focus {
     box-shadow: 0 0 0 4px rgba(201,184,245,.45);
-　}
+  }
   .ai-response {
     text-align: left;
     white-space: pre-wrap;
@@ -229,7 +229,7 @@
     <aside class="panel">
     <div class="wip"><strong>タスク管理</strong>開発中</div>
     <div class="wip"><strong>メモ</strong>開発中</div>
-  　</aside>
+    </aside>
     
     <aside class="panel">
     <h2>AIに質問</h2>
@@ -349,29 +349,16 @@
   const googleSearchBtn = document.getElementById("googleSearchBtn");
 
   askAiBtn.addEventListener("click", () => {
+  const question = aiQuestion.value.trim();
+
+  const responsePool =
+  question
+    ? AI_RESPONSES
+    : EMPTY_RESPONSES;
   googleSearchBtn.style.display = "none";
 
   aiResponse.style.display = "block";
-    const question = aiQuestion.value.trim();
-
-if (!question) {
-
-  const emptyResponses = [
-    "あ？なんか用？",
-    "ウンとかスンとか言いなさいよ",
-    "どうちたの～？お姉さんに言ってごらん？",
-    "質問することがないなら触らないでくれる？",
-    "は？何？"
-  ];
-
-  aiResponse.style.display = "block";
-
-  aiResponse.textContent =
-    emptyResponses[Math.floor(Math.random() * emptyResponses.length)];
-
-  return;
-}
-
+    
   const messages = [
     "考え中・",
     "考え中・・",
@@ -381,7 +368,7 @@ if (!question) {
   let index = 0;
 
   const loading = setInterval(() => {
-    aiResponse.textContent = messages[index];
+    responsePool.textContent = messages[index];
     index++;
 
     if (index >= messages.length) {
@@ -393,11 +380,9 @@ if (!question) {
       AI_RESPONSES[Math.floor(Math.random() * AI_RESPONSES.length)].text;
 
       let charIndex = 0;
-
       aiResponse.textContent = "";
 
       const typing = setInterval(() => {
-
       aiResponse.textContent += response.charAt(charIndex);
 
       charIndex++;
