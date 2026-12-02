@@ -352,6 +352,25 @@
   googleSearchBtn.style.display = "none";
 
   aiResponse.style.display = "block";
+    const question = aiQuestion.value.trim();
+
+if (!question) {
+
+  const emptyResponses = [
+    "あ？なんか用？",
+    "ウンとかスンとか言いなさいよ"
+    "どうちたの～？お姉さんに言ってごらん？"
+    "質問することがないなら触らないでくれる？"
+    "は？何？"
+  ];
+
+  aiResponse.style.display = "block";
+
+  aiResponse.textContent =
+    emptyResponses[Math.floor(Math.random() * emptyResponses.length)];
+
+  return;
+}
 
   const messages = [
     "考え中・",
