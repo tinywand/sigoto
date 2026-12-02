@@ -21,3 +21,19 @@ const AI_RESPONSES = [
   }
 
 ];
+
+
+const EMPTY_RESPONSES = [
+  {
+    text: "あ？なんか用？"
+  },
+  {
+    text: "ウンとかスンとか言いなさいよ"
+  },
+  {
+    text: "入力欄が空なんだけど。"
+  },
+  {
+    text: "質問する気ある？"
+  }
+];
