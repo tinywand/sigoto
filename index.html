@@ -224,6 +224,7 @@
     <button id="askAiBtn" class="btn">質問する</button>
       
     <div id="aiResponse" class="wip ai-response" style="display:none;"></div>
+    <button id="googleSearchBtn" class="btn" style="display:none;">仕方なくGoogleで検索する</button>
     </aside>
   </div>
 
@@ -231,6 +232,8 @@
 
 　<!-- リンク一覧は別フォルダ に移動-->
 <script src="data/links.js"></script>
+  <!-- 別フォルダのAI読み込み-->
+<script src="fakeai/responses.js"></script>
   
   <!-- 検索処理 -->
 <script>
@@ -311,8 +314,11 @@
   search.addEventListener("input", render);
   const askAiBtn = document.getElementById("askAiBtn");
   const aiResponse = document.getElementById("aiResponse");
+  const aiQuestion = document.getElementById("aiQuestion");
+  const googleSearchBtn = document.getElementById("googleSearchBtn");
 
   askAiBtn.addEventListener("click", () => {
+  googleSearchBtn.style.display = "none";
 
   aiResponse.style.display = "block";
 
@@ -332,13 +338,51 @@
       clearInterval(loading);
 
       setTimeout(() => {
-        aiResponse.textContent = "テスト回答";
-      }, 300);
+
+      const response =
+      AI_RESPONSES[Math.floor(Math.random() * AI_RESPONSES.length)].text;
+
+      let charIndex = 0;
+
+      aiResponse.textContent = "";
+
+      const typing = setInterval(() => {
+
+      aiResponse.textContent += response.charAt(charIndex);
+
+      charIndex++;
+
+      if (charIndex >= response.length) {
+
+      clearInterval(typing);
+
+      googleSearchBtn.style.display = "block";
+
+}
+      }
+
+      }, 50);
+
+   }, 300);
     }
 
   }, 300);
 
 });
+  googleSearchBtn.addEventListener("click", () => {
+
+  const question = aiQuestion.value.trim();
+
+  if (!question) return;
+
+  const url =
+    "https://www.google.com/search?q=" +
+    encodeURIComponent(question);
+
+  window.open(url, "_blank");
+
+});
+  
 </script>
 
 </body>
