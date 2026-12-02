@@ -308,7 +308,32 @@
   askAiBtn.addEventListener("click", () => {
 
   aiResponse.style.display = "block";
-  aiResponse.textContent = "テスト回答";
+
+  const messages = [
+    "考え中・",
+    "考え中・・",
+    "考え中・・・",
+    "",
+    "考え中・",
+    "考え中・・",
+    "考え中・・・",
+  ];
+
+  let index = 0;
+
+  const loading = setInterval(() => {
+    aiResponse.textContent = messages[index];
+    index++;
+
+    if (index >= messages.length) {
+      clearInterval(loading);
+
+      setTimeout(() => {
+        aiResponse.textContent = "テスト回答";
+      }, 300);
+    }
+
+  }, 300);
 
 });
 </script>
