@@ -52,6 +52,8 @@
     gap: 20px;
     padding: 16px 32px 32px;
   }
+  .left-column,
+  .center-column,
   .right-column {
     display: flex;
     flex-direction: column;
@@ -175,27 +177,31 @@
 <div class="layout">
 
   <!-- 左：恒常ボタン + ゲーム -->
+  <div class="left-column">
   <aside class="panel">
     <h2>よく使う業務</h2>
     <a class="btn" href="http://inw1.office.ycan/" target="_blank" rel="noopener">YCAN</a>
     <a class="btn" href="https://moodle.an.office.ycan/" target="_blank" rel="noopener">AINET</a>
 
     <hr class="divider">
+  
 
     <h2>DX</h2>
     <a class="btn game" href="sushida/">DX能力向上システム</a>
   </aside>
+  </div>
 
   <!-- 中央：検索付き業務リンク -->
-  <main class="panel">
+  <div class="center-column">  
+    <main class="panel">
     <h2>業務リンク検索</h2>
     <input id="search" type="text" placeholder="対応ワードを入力（例：日報、申請、共有）" autocomplete="off">
     <div id="results"><p class="hint">ワードを入力すると、対応するリンクが表示されます。</p></div>
   </main>
+  </div>
 
   <!-- 右側 -->
   <div class="right-column">
-
   　<aside class="panel">
     <div class="wip"><strong>タスク管理</strong>開発中</div>
     <div class="wip"><strong>メモ</strong>開発中</div></aside>
@@ -204,8 +210,7 @@
     <h2>AIに質問</h2>
     <div class="wip">質問内容を入力してください</div>
   　</aside>
-
-　</div>
+  </div>
 
 </div>
 
