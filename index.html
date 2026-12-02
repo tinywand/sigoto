@@ -214,7 +214,9 @@
     type="text"
     placeholder="質問を入力"
     autocomplete="off">
-    <button class="btn">質問する</button>
+    <button id="askAiBtn" class="btn">質問する</button>
+      
+    <div id="aiResponse" class="wip" style="display:none;">回答表示エリア</div>
     </aside>
   </div>
 
@@ -300,6 +302,15 @@
   }
 
   search.addEventListener("input", render);
+  const askAiBtn = document.getElementById("askAiBtn");
+  const aiResponse = document.getElementById("aiResponse");
+
+  askAiBtn.addEventListener("click", () => {
+
+  aiResponse.style.display = "block";
+  aiResponse.textContent = "テスト回答";
+
+});
 </script>
 
 </body>
