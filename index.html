@@ -164,6 +164,26 @@
     text-align: center;
     font-size: 13px;
   }
+  .ai-question {
+    width: 100%;
+    min-height: 48px;
+    max-height: 120px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 18px;
+    background: rgba(255,255,255,.75);
+    color: var(--ink);
+    resize: none;
+    overflow-y: auto;
+    outline: none;
+    font-size: 14px;
+    line-height: 1.5;
+    box-shadow: inset 0 2px 6px rgba(170,150,230,.12);
+  }
+
+  .ai-question:focus {
+    box-shadow: 0 0 0 4px rgba(201,184,245,.45);
+　}
   .ai-response {
     text-align: left;
     white-space: pre-wrap;
@@ -213,12 +233,11 @@
     
     <aside class="panel">
     <h2>AIに質問</h2>
-    <input
+    <textarea
     id="aiQuestion"
     class="ai-question"
-    type="text"
-    placeholder="質問を入力"
-    autocomplete="off">
+    placeholder="AIに質問..."
+    rows="1"></textarea>
     
     
     <button id="askAiBtn" class="btn">質問する</button>
@@ -280,7 +299,7 @@
       return;
     }
 
-    hits.forEach(l => {
+      hits.forEach(l => {
       const row = document.createElement("div");
       row.className = "result-row";
 
@@ -301,13 +320,13 @@
       }
 
       const copy = document.createElement("button");
-      copy.className = "copy-btn";
-      copy.textContent = "URLコピー";
-      copy.addEventListener("click", () => copyText(l.url, copy));
+        copy.className = "copy-btn";
+        copy.textContent = "URLコピー";
+        copy.addEventListener("click", () => copyText(l.url, copy));
 
-      row.appendChild(main);
-      row.appendChild(copy);
-      results.appendChild(row);
+        row.appendChild(main);
+        row.appendChild(copy);
+        results.appendChild(row);
     });
   }
 
@@ -315,6 +334,18 @@
   const askAiBtn = document.getElementById("askAiBtn");
   const aiResponse = document.getElementById("aiResponse");
   const aiQuestion = document.getElementById("aiQuestion");
+  aiQuestion.addEventListener("input", () => {
+
+  aiQuestion.style.height = "auto";
+
+  aiQuestion.style.height =
+    Math.min(aiQuestion.scrollHeight, 120) + "px";
+
+  aiQuestion.scrollTop =
+    aiQuestion.scrollHeight;
+
+  });
+
   const googleSearchBtn = document.getElementById("googleSearchBtn");
 
   askAiBtn.addEventListener("click", () => {
