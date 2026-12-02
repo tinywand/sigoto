@@ -349,12 +349,13 @@
   const googleSearchBtn = document.getElementById("googleSearchBtn");
 
   askAiBtn.addEventListener("click", () => {
-  const question = aiQuestion.value.trim();
+  const isEmptyQuestion =
+  question.length === 0;
 
   const responsePool =
-  question
-    ? AI_RESPONSES
-    : EMPTY_RESPONSES;
+  isEmptyQuestion
+    ? EMPTY_RESPONSES
+    : AI_RESPONSES;
   googleSearchBtn.style.display = "none";
 
   aiResponse.style.display = "block";
@@ -368,7 +369,7 @@
   let index = 0;
 
   const loading = setInterval(() => {
-    responsePool.textContent = messages[index];
+    response.textContent = messages[index];
     index++;
 
     if (index >= messages.length) {
@@ -377,7 +378,7 @@
       setTimeout(() => {
 
       const response =
-      AI_RESPONSES[Math.floor(Math.random() * AI_RESPONSES.length)].text;
+      responsePool[Math.floor(Math.random() * AI_RESPONSES.length)];
 
       let charIndex = 0;
       aiResponse.textContent = "";
