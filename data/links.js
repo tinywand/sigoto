@@ -18,7 +18,7 @@ const LINKS = [
 　  {category: "共有フォルダ",name: "消防日誌フォルダ",keywords: ["日誌","消防日誌","共有","nas","フォルダ"],url: "\\LS710DAD9\share",nas: true},
 
    // 月報
-  　{category: "月報",name: "走行距離およびアワーメーター報告",keywords: ["そうこうきょり","あわーめーたー","げっぽう","ねんりょうしょうひじょうきょう","しゃりょう"],url: "http://inw1.office.ycan/"},
+  　{category: "月報",name: "走行距離およびアワーメーター報告",keywords: ["そうこうきょり","あわーめーたー","げっぽう","ねんりょうしょうひじょうきょう","しゃりょう"],url: "\\nextcloud.sy.office.ycan\08-報告用(施設課)\★【車両係】月報用\22-旭消防署\01-月報報告\01‐走行距離、アワメーター及び給油量\11  -  令和7年度"},
   　{category: "月報",name: "AINET",keywords: ["ainet","アイネット","研修","eラーニング","学習"],url: "https://moodle.an.office.ycan/"},
   　{category: "月報",name: "カオナビ",keywords: ["kaonavi","カオナビ","人事","評価","職員"],url: "https://xxxxxxxx"},
 
