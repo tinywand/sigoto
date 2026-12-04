@@ -15,7 +15,7 @@ const LINKS = [
   　{category: "DX",name: "DX能力向上システム",keywords: ["dx","タイピング","スキル","訓練","ゲーム"],url: "sushida/"},
 
 　// NAS
-　  {category: "共有フォルダ",name: "消防日誌フォルダ",keywords: ["日誌","消防日誌","共有","nas","フォルダ"],url: "\\\\landisk-60fbf9\\disk\\【★消防日誌★】\\１係",nas: true}
+　  {category: "共有フォルダ",name: "消防日誌フォルダ",keywords: ["日誌","消防日誌","共有","nas","フォルダ"],url: "\\LS710DAD9\share",nas: true}
 
 
 ];
