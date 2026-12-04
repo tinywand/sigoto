@@ -476,6 +476,31 @@
   window.open(url, "_blank");
 
 });
+  async function loadAccessCount() {
+
+  try {
+
+    const response = await fetch(
+      "https://mhvuhhovskpbzerkioke.supabase.co/functions/v1/access_counter"
+    );
+
+    const data = await response.json();
+
+    const accessCount =
+      document.getElementById("accessCount");
+
+    accessCount.textContent =
+      String(data.total).padStart(6, "0");
+
+  } catch (error) {
+
+    console.error(error);
+
+  }
+
+}
+
+loadAccessCount();
   
 </script>
 
